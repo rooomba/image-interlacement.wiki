@@ -28,5 +28,17 @@ Building our pattern weft image is a little more in depth, depending on the kind
 
 ![overshot profile draft](/img/overshotSupp.png)
 
+It is important to note, that while in typical drawdowns, the black pixels indicate weft going over warp, in TC2 drawdowns, the black pixel indicates a raised warp thread. So, if you want your actual weaving to look the same as it does in the drawdown you get from Handweaving or some other source, you have to invert your image. I did this quickly in Photopea:
 
-We've completed step one of the basic outline, next is step two. 
+![overshot profile draft inverted](/img/overshotSuppInvert.png)
+
+We've completed step one of the basic outline, next is step two, to dictate how we want our two wefts to interlace. We know that they simply alternate. For every 1 pick of the supplemental warp draft, we need one pick of tabby. Our command for that would be as follows:
+
+```bash
+image-interlace composite tabby.png supplementalinvert.png --mode rows --output overshot.png
+```
+
+Replace the paths to the input images with the paths to them on your computer. I tend to make a new folder for each project I'm doing and just run all my terminal commands from within that folder so I don't have to use any long pathnames. We want the images to interleave by rows, so we use `--mode rows`. We then tell the program where we want to output the interleaved image. In this case, just the same directory we're executing the command in, in a file called `overshot.png`. In this case, I happen to know that the image we're interleaving into is 112px*112px, so it's an even number, and the repeat size of the tabby file (2px\*2px) will line up cleanly. In this case, I am ommitting the `--tile-mode` option because it defaults to `max`, which is the behavior I desire. If your image had an odd-numbered dimension, you might want to use `--tile-mode lcm` to ensure that the tabby pattern lined up at the edges of pattern repeats. Upon running the above command, the result is:
+
+![overshot tc2 draft](/img/overshot.png)
+
