@@ -16,7 +16,7 @@ I built this tool originally to correspond to the way that I visualize multi-wef
 Several of the examples will go further than this, to build out different interactions of those structures. This is especially relevant in weft-backed weaves (different combinations of weft on the front of the cloth) and multi-layer weaves (which layers are in which order). But, the same steps can be conceptually applied to any multi-weft structure, just envision the interlacements, build them out, and then put them in order!
 
 
-## Supplementary weft structures (Overshot, brocade, summer & winter)
+## Supplementary weft structures (Overshot, brocade, plus some bonuses)
 Going off of the basic principles, we start by building the structres that our individual wefts take, then interleave those images based on how the structure works. We'll go through a couple examples for this.
 
 ### Overshot
@@ -41,4 +41,26 @@ image-interlace composite tabby.png supplementalinvert.png --mode rows --output 
 Replace the paths to the input images with the paths to them on your computer. I tend to make a new folder for each project I'm doing and just run all my terminal commands from within that folder so I don't have to use any long pathnames. We want the images to interleave by rows, so we use `--mode rows`. We then tell the program where we want to output the interleaved image. In this case, just the same directory we're executing the command in, in a file called `overshot.png`. In this case, I happen to know that the image we're interleaving into is 112px*112px, so it's an even number, and the repeat size of the tabby file (2px\*2px) will line up cleanly. In this case, I am ommitting the `--tile-mode` option because it defaults to `max`, which is the behavior I desire. If your image had an odd-numbered dimension, you might want to use `--tile-mode lcm` to ensure that the tabby pattern lined up at the edges of pattern repeats. Upon running the above command, the result is:
 
 ![overshot tc2 draft](/img/overshot.png)
+
+Something important to note, the program interlaces images from the top left corner, meaning that whichever image you list first, will be the first row in the top of the image. Keep in mind that the TC2 program reads files from the bottom up, this is important for shuttle order.  If you zoom in on the above image you will see the bottom row of the image (the one the TC2 program will read first) is actually a pattern weft row, despite the tabby being the first image in the command. You can theoretically just rotate your output images 180º if you'd like and weave your whole file from the top down if you want the order to match the command. This is a weird quirk of this program I haven't been able to work out yet, but doesn't pose too much of an issue. The behavior is consistent so all of your structures will work together, just in the reverse order you man expect. You should always weave a little test, to confirm shuttle order!
+
+### Brocade (motifs)
+Brocade structures are very similar to overshot, easier to create since they don't have a third interlacement, the supplemental weft simply goes over and under the base cloth. But, there's lots of options for experimentation here, I'll show some examples.
+
+For a basic plain weave based brocade pattern, we'll start with the same tabby as overshot:
+
+[TABBY IMAGE]
+
+Then take the motif, or whatever we'd like to brocade as our second image. Remembering that the meaning of a black pixel is opposite in a traditional drawdown vs. a TC2 file, I've already inverted this image.
+
+[BROCADE MOTIF]
+
+Using the logic as for Overshot, we'll interlace the tabby structure with the brocade motif, using the following command. Again, I happen to know that my original motif is an even number wide.
+
+```bash
+image-interlacement composite tabby.png brocade.png --output out.png --mode rows
+```
+
+(**IN PROGRESS**)
+
 
