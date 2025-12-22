@@ -111,4 +111,4 @@ Same notes on aspect ratio from overshot apply.
 
 ### Weft Brocade (structures)
 
-The structures for plain weft brocade without tacking are identical to the weft up and weft down structures from the [Overshot Structures](#Overshot-(Structures)) section
+The structures for plain weft brocade without tacking are identical to the weft up and weft down structures from the [Overshot Structures](#overshot-structures) section
