@@ -115,4 +115,28 @@ The structures for plain weave weft brocade without tacking are identical to the
 
 #### Different base cloth structure
 
-It's really easy to do brocade over different base structures, simply replace the tabby in each other [Overshot Structures](#overshot-structures) commands.
+It's really easy to do brocade over different base structures, simply replace the tabby in each other [Overshot Structures](#overshot-structures) commands. Theoretically you can make it whatever you'd like, the possibilities are endless. For instance, If I wanted to do a plain weft brocade over a 7-end satin ground cloth, we'd take our satin structure (which reminder, looks a little different because it's inverted for the TC2's drawdown style):
+
+[**7 END SATIN VIEWABLE**]
+
+To make your supplemental warp up and down commands composite the images with white and black, as follows:
+
+```bash
+image-interlacement composite 7endSatin.png black --output 7endSatinWeftDown.png --mode rows
+```
+
+Which results in:
+
+[**7END SATIN UP VIEWABLE**]
+
+And then for the weft up structure:
+
+```bash
+image-interlacement composite 7endSatin.png white --output 7endSatinWeftUp.png --mode rows
+```
+
+Which results in:
+
+[**7 END SATIN DOWN**]
+
+Save these images as structures
