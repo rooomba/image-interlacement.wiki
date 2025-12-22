@@ -111,4 +111,8 @@ Same notes on aspect ratio from overshot apply.
 
 ### Weft Brocade (structures)
 
-The structures for plain weft brocade without tacking are identical to the weft up and weft down structures from the [Overshot Structures](#overshot-structures) section
+The structures for plain weave weft brocade without tacking are identical to the weft up and weft down structures from the [Overshot Structures](#overshot-structures) section, refer to that section for that explanation.
+
+#### Different base cloth structure
+
+It's really easy to do brocade over different base structures, simply replace the tabby in each other [Overshot Structures](#overshot-structures) commands.
