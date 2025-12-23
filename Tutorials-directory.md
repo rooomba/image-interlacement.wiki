@@ -1,4 +1,9 @@
 # Tutorials
+
+
+***THIS IS ALL VERY MUCH IN PROGRESS!! PLEASE BEAR WITH ME AS I WORK TO FLESH THESE OUT MORE! FEEL FREE TO SHOOT ME A MESSAGE IF YOU HAVE SPECIFIC QUESTIONS!***
+
+
 The following are a series of tutorials for developing different kinds of structures with the program. Not an exhaustive list by any means. In theory, this program can be used to create any multi-weft structure.
 
 All of these tutorials assume you have some kind of raster image design program to facilitate the process, the tool does not have the ability to create images on its own. Photoshop works great, and so does the free web-based alternative [Photopea](https://www.photopea.com/). Ultimately if you are using this tool to build individual structures to apply to a larger image (like one typically does in developing TC2 files) you will need to use Photoshop, Photopea does not yet support patterns and pattern fills. These tutorials are going to assume you have a degree of knowledge in the use of Photoshop to create files for weaving on the TC2 including the use of patterns and pattern fills. In addition, it is assumes you know the process for final file prep for weaving including adding selvedges and image formatting. It will only go over aspect ratio correction as far as it pertains to the specific tutorials.
@@ -139,4 +144,29 @@ Which results in:
 
 [**7 END SATIN DOWN**]
 
-Save these images as structures
+Save these images as structures, apply to images, adjust aspect ratio, enjoy! 
+
+#### Tackdowns
+
+The astute among us may have realized that if you are dealing with extremely large images, or wide swaths of the same color, you're going to have issues with really long floats. It's a particular look that one can go for, but there are a bunch of methods that you can use to tack down your ends. You can basically have them interlace in any structure that you'd like, it's just a matter of the look you're going for. For this example I'm going to use a big (14/1) twill pattern, I don't mind the look it gives weavings. The question you just have to ask yourself is which interlacements do you want your supplementary weft to have. In my case, I'd like it to be a 1/14 twill for when for floating on top of the cloth, and an even bigger (29/1) twill for when it's running along the back. You could just as easily use the same structure inverted for the two different interlacements, but it works just fine with two separate ones! In this case, the droopy long floats are not as large of an issue on the back of the cloth, so I opted for sparser tackdowns to disrupt the ground cloth as little as possible.
+
+To create my "supplemental weft on top" structure I'm going to composite my ground cloth structure (tabby) with my supplemental weft one using this command. Note, for the first time I know my tabby isn't going to line up cleanly with my other structure, so i'm going to utilize `--tile-mode lcm` to tell the program I want it to tile out both structures till they line up on a full repeat.
+
+```bash
+image-interlacement composite tabby.png 14-1twill.png --output tabby14-1TwillWeftUp.png --tile-mode lcm --mode rows
+```
+
+Resulting in:
+
+[**tabby14-1TwillWeftUp.png **]
+
+Then we run the command for the other interlacement of the supplemental weft, using our 29/1 twill, this one doesn't need the `--tile-mode lcm` because the the tabby structure cleanly fits into the 30px\*30px twill structure. It never *hurts* to include the option, it's just not necessary. When the structures repeat cleanly into each other `max` and `lcm` have the same behavior.
+
+```bash
+image-interlacement composite tabby.png 29-1twill.png --output tabby29-1TwillWeftDown.png --mode rows
+```
+
+Resulting in:
+
+[**tabby29-1TwillWeftDown.png**]
+
